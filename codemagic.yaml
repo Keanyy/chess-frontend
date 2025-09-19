@@ -1,0 +1,30 @@
+workflows:
+  ios-build-and-publish:
+    name: iOS Build and Publish
+    instance_type: mac_mini_m1
+    environment:
+      flutter: stable
+      xcode: latest
+      vars:
+        BUNDLE_ID: "com.yourcompany.yourapp"  # Bu kısmı kendi bundle ID'nizle değiştirin
+    scripts:
+      - name: Install dependencies
+        script: |
+          flutter pub get
+
+      - name: Build iOS app
+        script: |
+          flutter build ios --release
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+
+    publishing:
+      app_store_connect:
+        api_key:
+          id: $APP_STORE_CONNECT_KEY_ID
+          issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+          private_key: $APP_STORE_CONNECT_PRIVATE_KEY
+        submit_to_app_store: true
+        automatic_code_signing: true
+        release_type: testflight
