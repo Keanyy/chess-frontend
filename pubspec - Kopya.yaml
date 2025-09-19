@@ -1,0 +1,29 @@
+name: flutter_chess_app
+description: "A new Flutter project."
+publish_to: 'none' 
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0' # SDK aralığını bu şekilde belirtmek daha güvenlidir.
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Diğer paketler flutter ile aynı hizada olmalı
+  http: ^1.2.1
+  provider: ^6.1.2
+  chess: ^0.8.1
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^4.0.0 # Versiyonu güncelleyebilirsiniz.
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/pieces/
